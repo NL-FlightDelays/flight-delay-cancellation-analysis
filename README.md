@@ -344,9 +344,9 @@ was evaluated on the subsequent chronological test period.
    cd flight-delay-cancellation-analysis
    ```
 
-2. Download `flights.csv` from the GitHub Releases section.
+2. Download [flights.csv](https://github.com/NL-FlightDelays/flight-delay-cancellation-analysis/releases/download/v1.0/flights.csv).
 
-3. Place it in the same folder as `NL_FlightDelays.ipynb`, `airlines1.csv` and `airports1.csv`.
+3. Place it in the same folder as [NL_FlightDelays.ipynb](NL_FlightDelays.ipynb), [airlines1.csv](airlines1.csv) and [airports1.csv](airports1.csv).
 
 4. Install the required Python libraries:
 
@@ -360,7 +360,7 @@ was evaluated on the subsequent chronological test period.
    jupyter notebook
    ```
 
-6. Open `NL_FlightDelays.ipynb`.
+6. Open [NL_FlightDelays.ipynb](NL_FlightDelays.ipynb).
 
 7. Restart the kernel and run all cells sequentially.
 
