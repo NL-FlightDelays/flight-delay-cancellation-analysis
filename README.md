@@ -329,9 +329,9 @@ was evaluated on the subsequent chronological test period.
 - [Jupyter Notebook](NL_FlightDelays.ipynb)
 - [Final PDF Report](NL_FlightDelays.pdf)
 - [Interactive Tableau Dashboard](https://public.tableau.com/app/profile/sinchana.k7399/viz/Book1_17984706411180/FlightDelayandCancellationDashboard)
-- Cleaned flight dataset
-- Data cleaning log
-- Historical flight-level risk predictions
+- [Cleaned Flight Dataset](https://github.com/Sinchana028/flight-delay-cancellation-analysis/releases)
+- [Data Cleaning Log](enhanced_cleaning_log.csv)
+- [Historical Flight Risk Predictions](Tableau_Flight_Risk_Predictions.csv)
 
 ## How to Run This Project
 
