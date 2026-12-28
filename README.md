@@ -329,9 +329,9 @@ was evaluated on the subsequent chronological test period.
 - [Jupyter Notebook](NL_FlightDelays.ipynb)
 - [Final PDF Report](NL_FlightDelays.pdf)
 - [Interactive Tableau Dashboard](https://public.tableau.com/app/profile/sinchana.k7399/viz/Book1_17984706411180/FlightDelayandCancellationDashboard)
-- [Original Flight Dataset](https://github.com/Sinchana028/flight-delay-cancellation-analysis/releases/download/v1.0/flights.csv)
-- [Cleaned Flight Dataset](https://github.com/Sinchana028/flight-delay-cancellation-analysis/releases/download/v1.0/enhanced_cleaned_flights.csv)
-- [Tableau Dashboard Dataset](https://github.com/Sinchana028/flight-delay-cancellation-analysis/releases/download/v1.0/Tableau_Flight_Dashboard.csv)
+- [Original Flight Dataset](https://github.com/NL-FlightDelays/flight-delay-cancellation-analysis/releases/download/v1.0/flights.csv)
+- [Cleaned Flight Dataset](https://github.com/NL-FlightDelays/flight-delay-cancellation-analysis/releases/download/v1.0/enhanced_cleaned_flights.csv)
+- [Tableau Dashboard Dataset](https://github.com/NL-FlightDelays/flight-delay-cancellation-analysis/releases/download/v1.0/Tableau_Flight_Dashboard.csv)
 - [Data Cleaning Log](enhanced_cleaning_log.csv)
 - [Historical Flight Risk Predictions](Tableau_Flight_Risk_Predictions.csv)
 
@@ -340,7 +340,7 @@ was evaluated on the subsequent chronological test period.
 1. Clone the GitHub repository:
 
    ```bash
-   git clone https://github.com/Sinchana028/flight-delay-cancellation-analysis.git
+   git clone https://github.com/NL-FlightDelays/flight-delay-cancellation-analysis.git
    cd flight-delay-cancellation-analysis
    ```
 
