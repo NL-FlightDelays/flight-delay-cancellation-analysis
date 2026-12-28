@@ -1,0 +1,33 @@
+issue,affected_records_or_values,action,rows_before,rows_after,effect
+Exact duplicates,0,Remove exact duplicates only,1048575,1048575,No scheduled-key deduplication without investigation
+Invalid dates,0,Flag; exclude from date-based analysis,1048575,1048575,Original rows retained
+Weekday inconsistency,0,Correct from valid calendar date,1048575,1048575,Derived weekday used
+SCHEDULED_DEPARTURE invalid HHMM,0,Set derived minutes to NA; retain raw,1048575,1048575,Invalid times not used
+SCHEDULED_DEPARTURE 2400,0,Convert to 0 clock minutes,1048575,1048575,Midnight; raw 2400 retained for rollover information
+DEPARTURE_TIME invalid HHMM,0,Set derived minutes to NA; retain raw,1048575,1048575,Invalid times not used
+DEPARTURE_TIME 2400,69,Convert to 0 clock minutes,1048575,1048575,Midnight; raw 2400 retained for rollover information
+WHEELS_OFF invalid HHMM,0,Set derived minutes to NA; retain raw,1048575,1048575,Invalid times not used
+WHEELS_OFF 2400,110,Convert to 0 clock minutes,1048575,1048575,Midnight; raw 2400 retained for rollover information
+WHEELS_ON invalid HHMM,0,Set derived minutes to NA; retain raw,1048575,1048575,Invalid times not used
+WHEELS_ON 2400,334,Convert to 0 clock minutes,1048575,1048575,Midnight; raw 2400 retained for rollover information
+SCHEDULED_ARRIVAL invalid HHMM,0,Set derived minutes to NA; retain raw,1048575,1048575,Invalid times not used
+SCHEDULED_ARRIVAL 2400,0,Convert to 0 clock minutes,1048575,1048575,Midnight; raw 2400 retained for rollover information
+ARRIVAL_TIME invalid HHMM,0,Set derived minutes to NA; retain raw,1048575,1048575,Invalid times not used
+ARRIVAL_TIME 2400,361,Convert to 0 clock minutes,1048575,1048575,Midnight; raw 2400 retained for rollover information
+TAXI_OUT invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+TAXI_IN invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+SCHEDULED_TIME invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+ELAPSED_TIME invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+AIR_TIME invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+DISTANCE invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+AIR_SYSTEM_DELAY invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+SECURITY_DELAY invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+AIRLINE_DELAY invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+LATE_AIRCRAFT_DELAY invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+WEATHER_DELAY invalid nonnegative value,0,Set invalid values to NA,1048575,1048575,Valid values preserved
+AIRLINE unmatched lookup,0,Left join; retain unmatched records,1048575,1048575,No rows removed
+ORIGIN_AIRPORT unmatched lookup,0,Left join; retain unmatched records,1048575,1048575,No rows removed
+DESTINATION_AIRPORT unmatched lookup,0,Left join; retain unmatched records,1048575,1048575,No rows removed
+ORIGIN missing coordinates,649,Keep null; exclude only from geographic analysis,1048575,1048575,Reference geography missing
+DESTINATION missing coordinates,651,Keep null; exclude only from geographic analysis,1048575,1048575,Reference geography missing
+Join row count,0,Validate many-to-one joins,1048575,1048575,No multiplication
