@@ -2,21 +2,7 @@
 
 ## 1. What problem does this solve?
 
-Identify flights with elevated arrival-delay risk using
-scheduled flight information so that travellers, airlines
-and airport operations teams can prepare for potential
-disruptions before departure.
-
-The primary business KPI is the airline-month arrival
-delay rate, supported by cancellation rate, delay severity
-and recorded delay-cause contributions.
-
-A flight is classified as delayed when its arrival delay
-is greater than or equal to 15 minutes.
-
-The arrival-delay rate is calculated using eligible completed
-flights with known arrival outcomes. Cancelled and diverted
-flights are excluded from this denominator.
+This analysis identifies which flights are most likely to arrive 15 or more minutes late before they depart, so operations teams can warn travellers and airline partners in advance.
 
 ## 2. What is the business impact?
 
@@ -60,53 +46,7 @@ before operational deployment.
 
 ## 3. What did you do?
 
-### Data Understanding and Preparation
-
-- Audited and integrated three raw CSV datasets.
-- Assessed data quality and structural missingness.
-- Validated duplicate records and reference integrity.
-- Validated flight timestamps and operational outcomes.
-- Standardised flight times and calendar information.
-- Created analytical features for subsequent analysis.
-- Maintained a structured data cleaning log.
-- Developed reusable KPI calculation functions.
-- Validated record retention after dataset integration.
-
-### Exploratory and Diagnostic Analysis
-
-- Evaluated airline-month arrival delay rates.
-- Analysed airport, airline and route performance.
-- Examined hourly, weekday and distance-based delay patterns.
-- Investigated flight cancellation reasons.
-- Analysed arrival-delay severity and recorded causes.
-- Evaluated departure delay and arrival delay relationships.
-- Investigated flight delay recovery patterns.
-- Assessed adjusted operational risk.
-- Evaluated business hypotheses using observed data.
-- Assessed sensitivity to the potentially incomplete final day.
-
-### Predictive Modelling and Evaluation
-
-- Developed a smoothed historical risk prediction model.
-- Used scheduled information available before departure.
-- Applied chronological training, validation and testing.
-- Selected model configurations using validation data.
-- Compared baseline and blended prediction models.
-- Evaluated classification and ranking performance.
-- Assessed probability calibration.
-- Compared alternative warning policies.
-- Evaluated daily model performance stability.
-- Developed a reusable individual flight prediction function.
-- Exported model lookup tables and configuration settings.
-- Estimated potential passenger communication impact.
-
-### Tableau Dashboard
-
-- Created an interactive operational performance dashboard.
-- Displayed headline KPIs and high-risk routes on the first view.
-- Added month, airline, origin and destination filters.
-- Created a Tableau story communicating the key findings.
-- Created a historical flight-level risk prediction worksheet.
+I audited, cleaned and combined three flight datasets in Python, keeping a cleaning log, and analysed where, when and why flights are delayed or cancelled. I then built a historical delay-risk model that uses only information known before departure, trained it on January, tuned it on February and tested it on March 1–9. The findings are shared through an interactive Tableau dashboard.
 
 ## 4. What are the key findings?
 
@@ -122,53 +62,6 @@ before operational deployment.
 | Overall arrival delay rate | 22.73% |
 | Overall cancellation rate | 3.86% |
 | Average delay among delayed flights | 58.42 minutes |
-
-### Predictive Model Performance
-
-| Metric | Result |
-|---|---:|
-| Accuracy | 55.13% |
-| Recall | 68.52% |
-| Precision | 33.84% |
-| False alarm share | 66.16% |
-| F1-score | 0.4530 |
-| Brier score | 0.1949 |
-| Hour-only baseline F1-score | 0.4397 |
-| Blended risk model F1-score | 0.4530 |
-| Hour-only ROC AUC | 0.5845 |
-| Blended model ROC AUC | 0.6289 |
-| Hour-only Average Precision | 0.3197 |
-| Blended model Average Precision | 0.3640 |
-| Mean predicted delay risk | 21.07% |
-| Observed test delay rate | 27.12% |
-| Calibration gap (percentage points) | -6.05 |
-
-The blended risk model improves F1-score compared with the hour-only baseline.
-
-The calibration gap is calculated as mean predicted risk
-minus the observed delay rate. A negative value indicates
-overall underestimation of arrival-delay risk.
-
-### Warning Policy Comparison
-
-| Metric | Maximum F1 | Conservative |
-|---|---:|---:|
-| Classification threshold | 0.20 | 0.25 |
-| Correct warnings | 25,246 | 11,657 |
-| False warnings | 49,364 | 17,884 |
-| Missed delays | 11,597 | 25,186 |
-| Recall | 68.52% | 31.64% |
-| Precision | 33.84% | 39.46% |
-| Warning rate | 54.92% | 21.74% |
-
-The conservative warning policy illustrates the operational
-trade-off between reducing unnecessary passenger warnings
-and maintaining sufficient delay detection.
-
-The conservative 25% classification threshold was selected
-using the 25% validation warning-rate cap. Its observed
-test warning rate was 21.74%, but the cap is not guaranteed
-to hold in future datasets.
 
 ### Key Analytical Insights
 
@@ -194,9 +87,9 @@ to hold in future datasets.
 - 80.79% of flights departing at least 15 minutes late
   also arrived late, making advance warning important.
 
-- The blended risk model achieved a ROC AUC of
-  0.629, compared with 0.585
-  for the hour-only baseline.
+- The blended risk model ranks flights better than the
+  hour-only baseline (ROC AUC 0.629 versus 0.585), but about
+  two in three of its warnings are false alarms.
 
 - Substantial false warnings and imperfect probability
   calibration limit readiness for operational deployment.
@@ -212,6 +105,47 @@ to hold in future datasets.
 | 5 | Pilot the conservative warning policy before broad passenger alerts. | Precision, recall, false alarm share and customer feedback. |
 | 6 | Obtain recent full-year flight and operational data. | Out-of-time model performance and calibration. |
 | 7 | Incorporate live weather and inbound aircraft status into the model. | Out-of-time ranking performance and calibration. |
+
+## Model Performance
+
+The blended risk model improves F1-score (0.4530 versus 0.4397) and ROC AUC compared with the hour-only baseline, although it catches fewer delays (recall 68.52% versus 80.05%).
+
+### Predictive Model Performance (test period, 1–9 March 2015)
+
+| Metric | Hour-only baseline | Blended risk model |
+|---|---:|---:|
+| Accuracy | 44.67% | 55.13% |
+| Recall | 80.05% | 68.52% |
+| Precision | 30.31% | 33.84% |
+| False alarm share | 69.69% | 66.16% |
+| F1-score | 0.4397 | 0.4530 |
+| ROC AUC | 0.5845 | 0.6289 |
+| Average Precision | 0.3197 | 0.3640 |
+| Brier score | 0.1979 | 0.1949 |
+
+### Probability Calibration (blended risk model)
+
+| Metric | Result |
+|---|---:|
+| Mean predicted delay risk | 21.07% |
+| Observed test delay rate | 27.12% |
+| Calibration gap (percentage points) | -6.05 |
+
+The calibration gap is calculated as mean predicted risk minus the observed delay rate. A negative value indicates overall underestimation of arrival-delay risk.
+
+### Warning Policy Comparison
+
+| Metric | Maximum F1 | Conservative |
+|---|---:|---:|
+| Classification threshold | 0.20 | 0.25 |
+| Correct warnings | 25,246 | 11,657 |
+| False warnings | 49,364 | 17,884 |
+| Missed delays | 11,597 | 25,186 |
+| Recall | 68.52% | 31.64% |
+| Precision | 33.84% | 39.46% |
+| Warning rate | 54.92% | 21.74% |
+
+The conservative warning policy illustrates the operational trade-off between reducing unnecessary passenger warnings and maintaining sufficient delay detection. The conservative 25% classification threshold was selected using the 25% validation warning-rate cap. Its observed test warning rate was 21.74%, but the cap is not guaranteed to hold in future datasets.
 
 ## Interactive Tableau Dashboard
 
@@ -290,6 +224,13 @@ flights. March 2015 contains partial-month data (1–10 March).
 - Estimated exposures do not represent unique passengers,
   avoided disruptions or realized financial savings.
 
+## Definitions and Metrics
+
+- **Delayed flight:** arrival delay of 15 minutes or more.
+- **Eligible completed flights:** flights that were not cancelled or diverted and have a known arrival outcome. This is the denominator of the arrival delay rate.
+- **Primary KPI:** the airline-month arrival delay rate.
+- **Supporting KPIs:** cancellation rate (cancelled flights ÷ all scheduled flights), average delay of delayed flights, and delay-cause share.
+
 ## Dataset Information
 
 The project uses three CSV datasets containing historical
@@ -301,7 +242,7 @@ flight operations and airline and airport reference information.
 | airlines1.csv | Airline IATA reference codes and corresponding airline names. |
 | airports1.csv | Airport IATA reference codes, airport names and geographical attributes. |
 
-Source dataset download link to be added.
+[Download the Original Flight Dataset](https://github.com/NL-FlightDelays/flight-delay-cancellation-analysis/releases/download/v1.0/flights.csv)
 
 ### Dataset Coverage
 
@@ -310,7 +251,6 @@ Source dataset download link to be added.
 - End date: 10 March 2015
 - Unique airlines: 14
 - Airport reference records: 322
-- Airport reference codes: 322
 
 ### Chronological Model Development
 
