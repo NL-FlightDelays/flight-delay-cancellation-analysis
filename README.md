@@ -337,20 +337,32 @@ was evaluated on the subsequent chronological test period.
 
 ## How to Run This Project
 
-1. Download the Jupyter Notebook and the three input CSV files.
-2. Store all CSV files in the same working directory as
-   the notebook.
-3. Ensure Python and the required libraries are installed.
-4. Open the Jupyter Notebook.
-5. Restart the kernel and run all cells sequentially.
-6. Review the analytical outputs, visualizations and
-   generated CSV files.
-7. Run the optional standalone README generator to recreate
-   the documented README from the final historical results.
+1. Clone the GitHub repository:
 
-The notebook must be executed sequentially to reproduce the
-analysis. This README records the final historical results;
-regenerate or update these figures if the analysis changes.
+   ```bash
+   git clone https://github.com/Sinchana028/flight-delay-cancellation-analysis.git
+   cd flight-delay-cancellation-analysis
+   ```
+
+2. Download `flights.csv` from the GitHub Releases section.
+
+3. Place it in the same folder as `NL_FlightDelays.ipynb`, `airlines1.csv` and `airports1.csv`.
+
+4. Install the required Python libraries:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. Launch Jupyter Notebook:
+
+   ```bash
+   jupyter notebook
+   ```
+
+6. Open `NL_FlightDelays.ipynb`.
+
+7. Restart the kernel and run all cells sequentially.
 
 ## Tools and Technologies
 
